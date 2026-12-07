@@ -13,6 +13,13 @@ export const COLORS = {
   yellow: "#F2C94C",
 };
 
+// Cores das faixas de aviso: fundo claro e texto escuro, para ter bom contraste
+export const ALERT_COLORS = {
+  danger: { background: "#F8D7DA", text: "#7A1F27" },
+  success: { background: "#D4EDDA", text: "#1E5B2C" },
+  info: { background: "#D1ECF1", text: "#0C4A57" },
+};
+
 // Cor de cada tipo de Pokémon (as mesmas cores que as wikis usam)
 export const TYPE_COLORS = {
   normal: "#A8A77A",
