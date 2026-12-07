@@ -9,6 +9,10 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Build do app (o APK fica no link do EAS, não no repositório)
+*.apk
+*.aab
+
 # Native
 .kotlin/
 *.orig.*
