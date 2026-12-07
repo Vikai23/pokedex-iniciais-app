@@ -8,10 +8,7 @@
       "@screens/*": ["./src/screens/*"],
       "@storage/*": ["./src/storage/*"],
       "@theme/*": ["./src/theme/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@/*": ["./src/*"],
-      "@services/*": ["./src/services/*"],
-      "@config": ["./src/config.js"]
+      "@utils/*": ["./src/utils/*"]
     }
   }
 }

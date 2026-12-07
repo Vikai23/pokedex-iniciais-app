@@ -1,0 +1,41 @@
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import GenerationScreen from "@screens/GenerationScreen";
+import GenerationsScreen from "@screens/GenerationsScreen";
+import PokemonScreen from "@screens/PokemonScreen";
+import TrainerMapScreen from "@screens/TrainerMapScreen";
+import { COLORS } from "@theme/colors";
+
+const Stack = createNativeStackNavigator();
+
+// Cabeçalho escuro, da mesma cor do fundo das telas
+const HEADER_OPTIONS = {
+  headerStyle: { backgroundColor: COLORS.background },
+  headerTintColor: COLORS.text,
+  headerTitleStyle: { fontWeight: "bold" },
+  headerShadowVisible: false,
+};
+
+// Todas as telas do app. A primeira da lista é a que abre quando o app começa.
+export default function AppNavigator() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={HEADER_OPTIONS}>
+        <Stack.Screen name="Generations" component={GenerationsScreen} options={{ title: "Pokédex" }} />
+        <Stack.Screen name="Generation" component={GenerationScreen} options={{ title: "Geração" }} />
+        <Stack.Screen name="Pokemon" component={PokemonScreen} options={{ title: "Pokédex" }} />
+
+        {/* O painel do treinador abre por cima da tela da geração, com ela aparecendo atrás */}
+        <Stack.Group
+          screenOptions={{
+            presentation: "transparentModal",
+            animation: "slide_from_bottom",
+            headerShown: false,
+          }}
+        >
+          <Stack.Screen name="TrainerMap" component={TrainerMapScreen} />
+        </Stack.Group>
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
