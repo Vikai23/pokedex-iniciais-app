@@ -1,6 +1,10 @@
-// Cores do app: tema escuro, com o vermelho da Pokédex nos detalhes
+// Cores do app: tema escuro, com o vermelho da Pokédex nos detalhes.
+// O contraste foi conferido: texto branco no vermelho e o vermelho claro no fundo escuro
+// passam de 4,5 para 1, o mínimo recomendado para texto.
 export const COLORS = {
-  red: "#E3364B",
+  red: "#D42F44",
+  // Vermelho mais claro, para textos e erros em cima do fundo escuro
+  redLight: "#F0566A",
   white: "#FFFFFF",
   background: "#0F1016",
   panel: "#1A1B24",

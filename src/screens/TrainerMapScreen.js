@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     gap: SPACING.xs,
   },
   role: {
-    color: COLORS.red,
+    color: COLORS.redLight,
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1,

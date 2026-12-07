@@ -7,7 +7,7 @@ import { RADIUS, SPACING, TOUCH_SIZE } from "@theme/spacing";
 const TEXT_COLORS = {
   primary: COLORS.white,
   outline: COLORS.text,
-  danger: COLORS.red,
+  danger: COLORS.redLight,
 };
 
 // Botão do app. "variant" escolhe o visual: "primary" (vermelho, para a ação principal),
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.line,
   },
   danger: {
-    borderColor: COLORS.red,
+    borderColor: COLORS.redLight,
   },
   disabled: {
     opacity: 0.5,
