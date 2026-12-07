@@ -35,7 +35,7 @@ Leia o QR Code com o Expo Go (no iPhone, com a câmera). O celular precisa estar
 
 ## Download do APK
 
-**[Baixar o APK](https://expo.dev/accounts/vikai/projects/pokedex-iniciais/builds)**
+**[Baixar o APK](https://expo.dev/artifacts/eas/ak_6ort7H8J8etyq05TPtB4BzDUaNUR4Xavw_z4HnJ8.apk)**
 
 Para instalar no Android:
 
