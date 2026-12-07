@@ -7,7 +7,7 @@ import Loading from "@components/Loading";
 import PrimaryButton from "@components/PrimaryButton";
 import Screen from "@components/Screen";
 import SectionCard from "@components/SectionCard";
-import StatusBadge from "@components/StatusBadge";
+import StatusLabel from "@components/StatusLabel";
 import TypeBadge from "@components/TypeBadge";
 import { getImageUrl, getPokemon, getShinyImageUrl } from "@data/pokedex";
 import { deleteMember, getMemberById } from "@storage/team-storage";
@@ -114,7 +114,7 @@ export default function MemberDetailsScreen({ navigation, route }) {
               <TypeBadge key={type} type={type} />
             ))}
           </View>
-          <StatusBadge status={member.status} />
+          <StatusLabel status={member.status} />
         </View>
 
         <View style={styles.row}>
