@@ -1,7 +1,0 @@
-export {default as Register} from "./register"
-export {default as Login} from "./login"
-export {default as Home} from "./home"
-export {default as Generations} from "./generations"
-export {default as Generation} from "./generation"
-export {default as Pokemon} from "./pokemon"
-export {default as TrainerMap} from "./trainer-map"

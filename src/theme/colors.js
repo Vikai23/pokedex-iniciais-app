@@ -1,17 +1,27 @@
 // Cores do app: tema escuro, com o vermelho da Pokédex nos detalhes
-export const colors = {
+export const COLORS = {
   red: "#E3364B",
   white: "#FFFFFF",
-  bg: "#0F1016",
+  background: "#0F1016",
   panel: "#1A1B24",
-  panel2: "#232430",
+  panelLight: "#232430",
   line: "#2C2D3A",
   text: "#F2F2F7",
   muted: "#9C9CB0",
+  // Status do Pokémon no time: capturado (verde) ou quero capturar (amarelo)
+  green: "#5FD38D",
+  yellow: "#F2C94C",
+};
+
+// Cores das faixas de aviso: fundo claro e texto escuro, para ter bom contraste
+export const ALERT_COLORS = {
+  danger: { background: "#F8D7DA", text: "#7A1F27" },
+  success: { background: "#D4EDDA", text: "#1E5B2C" },
+  info: { background: "#D1ECF1", text: "#0C4A57" },
 };
 
 // Cor de cada tipo de Pokémon (as mesmas cores que as wikis usam)
-export const typeColor = {
+export const TYPE_COLORS = {
   normal: "#A8A77A",
   fire: "#EE8130",
   water: "#6390F0",
@@ -33,7 +43,7 @@ export const typeColor = {
 };
 
 // Nome de cada tipo em português
-export const typeLabel = {
+export const TYPE_LABELS = {
   normal: "Normal",
   fire: "Fogo",
   water: "Água",
@@ -54,8 +64,8 @@ export const typeLabel = {
   fairy: "Fada",
 };
 
-// Cor do tipo com transparência, pra usar em fundos e bordas.
-// O "alpha" é a transparência em hexadecimal: "26" fica bem fraquinho e "66" fica mais forte.
-export function typeColorAlpha(type, alpha) {
-  return typeColor[type] + alpha;
+// Cor de um tipo com transparência, para fundos e bordas.
+// "alpha" é a transparência em hexadecimal: "26" fica bem fraquinho e "66" mais forte.
+export function getTypeColor(type, alpha = "") {
+  return TYPE_COLORS[type] + alpha;
 }
