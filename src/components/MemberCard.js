@@ -1,6 +1,6 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { FontAwesome6 } from "@expo/vector-icons";
-import StatusBadge from "@components/StatusBadge";
+import StatusLabel from "@components/StatusLabel";
 import { getImageUrl, getPokemon, getShinyImageUrl } from "@data/pokedex";
 import { COLORS, getTypeColor } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
@@ -39,7 +39,7 @@ export default function MemberCard({ member, onPress }) {
         <Text style={styles.details} numberOfLines={1}>
           {species.name} · Nv. {member.level} · {member.game}
         </Text>
-        <StatusBadge status={member.status} />
+        <StatusLabel status={member.status} />
       </View>
 
       <FontAwesome6 name="chevron-right" size={14} color={COLORS.muted} />
@@ -71,10 +71,8 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
   },
-  // "flex-start" deixa a etiqueta do status do tamanho do texto, encostada à esquerda
   info: {
     flex: 1,
-    alignItems: "flex-start",
     gap: SPACING.xs,
   },
   nameRow: {
