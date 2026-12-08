@@ -72,7 +72,7 @@ Aliases (`@screens`, `@components`, `@services`, `@config` e `@/`) estão defini
 
 ## Declaração de uso de IA
 
-Feito por mim, sem IA (ago. a set. 2026): criei o projeto Expo, a estrutura de pastas e as rotas, as telas de entrada, login e cadastro, o modal (DetailsModal), o AlertBanner e as imagens.
+Feito por mim, sem IA (11 ago. a 21 set. 2026, 10 commits): criei o projeto Expo e a estrutura da pasta src; fiz as telas de início, login, cadastro e esqueci a senha; montei as rotas com o React Navigation e os aliases de import no jsconfig.json; criei o modal de detalhes (DetailsModal) com os estilos, o componente AlertBanner com os tipos de aviso, e organizei as imagens e os ícones do app.
 
 Planejado por mim: o tema e as funcionalidades da Pokédex (os iniciais das 5 primeiras gerações, as regiões com os mapas, os líderes de ginásio, a Elite dos 4 com os times, a versão shiny e os gritos dos Pokémon), o visual e os nomes da dublagem brasileira. Também fiz o deploy da API no Render e o login no EAS para gerar o APK.
 
