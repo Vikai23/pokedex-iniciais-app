@@ -10,8 +10,6 @@ import { Card, Screen, SectionTitle } from "@components/ui";
 import { colors, typeColor, typeColorAlpha } from "@/theme";
 import * as S from "./style";
 
-// Tela de uma geração: escolher o inicial, onde conseguir eles,
-// o mapa da região, os líderes de ginásio e a Elite dos 4
 const Generation = () => {
   const navigation = useNavigation();
   const { id } = useRoute().params;
@@ -23,14 +21,12 @@ const Generation = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Posição do inicial escolhido na lista (0, 1 ou 2)
   const [current, setCurrent] = useState(0);
 
   async function load() {
     setLoading(true);
     setError("");
     try {
-      // As 4 buscas saem ao mesmo tempo, assim a tela carrega mais rápido
       const [generationData, startersData, leadersData, eliteData] = await Promise.all([
         getGeneration(id),
         getGenerationStarters(id),
@@ -48,7 +44,6 @@ const Generation = () => {
     }
   }
 
-  // Busca os dados na API quando a tela abre
   useEffect(() => {
     load();
   }, [id]);
@@ -58,12 +53,8 @@ const Generation = () => {
 
   const starter = starters[current];
 
-  // Altura do mapa que aparece na tela.
-  // Se não tiver "mapVisibleHeight", mostra a imagem inteira.
   const mapVisibleHeight = generation.mapVisibleHeight ?? generation.mapHeight;
 
-  // Líderes e Elite dos 4 numa lista só, no formato que o painel do mapa usa.
-  // Assim as setas do painel passam por todos eles, um depois do outro.
   const trainers = [
     ...gymLeaders.map((leader) => ({
       name: leader.name,
@@ -91,7 +82,6 @@ const Generation = () => {
     })),
   ];
 
-  // Abre o painel com o mapa, começando pelo treinador tocado
   function openTrainer(index) {
     navigation.navigate("TrainerMap", {
       trainers,
@@ -113,7 +103,6 @@ const Generation = () => {
           <S.Label>Geração {generation.id}</S.Label>
           <S.Region>{generation.region}</S.Region>
           <S.Games>{generation.games}</S.Games>
-          {/* A Unova não tem remake, então essa linha só aparece se a API mandar algum */}
           {generation.remakes ? (
             <S.Remakes>
               <S.RemakesLabel>Remakes: </S.RemakesLabel>
@@ -125,7 +114,6 @@ const Generation = () => {
         <S.Content>
           <S.ChooseTitle>Escolha seu inicial</S.ChooseTitle>
 
-          {/* As 3 bolinhas com os iniciais. Tocando em uma, ela vira a escolhida. */}
           <S.Choices>
             {starters.map((item, index) => (
               <S.Choice key={item.id} onPress={() => setCurrent(index)}>
@@ -141,7 +129,6 @@ const Generation = () => {
             ))}
           </S.Choices>
 
-          {/* Cartão grande do inicial escolhido, com o fundo na cor do tipo dele */}
           <S.StarterCard
             $color={typeColorAlpha(starter.type1, "26")}
             $border={typeColorAlpha(starter.type1, "66")}
@@ -184,7 +171,6 @@ const Generation = () => {
 
           <Card>
             <SectionTitle>Mapa da região</SectionTitle>
-            {/* A caixa tem o tamanho da parte visível e esconde o que passar dela */}
             <S.MapBox style={{ aspectRatio: generation.mapWidth / mapVisibleHeight }}>
               <S.MapImage
                 source={{ uri: generation.mapUrl }}
@@ -210,7 +196,6 @@ const Generation = () => {
                   <S.LeaderCity>{leader.badge}ª insígnia · {leader.city}</S.LeaderCity>
                 </S.LeaderInfo>
                 <S.LeaderTypes>
-                  {/* A API manda os tipos separados por vírgula (ex: "grass,fire,water") */}
                   {leader.types.split(",").map((type) => <TypeBadge key={type} type={type} />)}
                 </S.LeaderTypes>
               </S.Leader>

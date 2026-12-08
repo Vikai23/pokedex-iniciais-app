@@ -7,7 +7,6 @@ import { Button, ButtonText, Field, Input, Label, LinkText, Screen } from "@comp
 import { colors, typeColorAlpha } from "@/theme";
 import * as S from "./style";
 
-// Imagem do Torchic que fica na pasta src/images
 const torchicImage = require("../../images/torchic.png");
 
 export default function Login() {
@@ -23,7 +22,6 @@ export default function Login() {
     }
 
     try {
-      // A API confere se existe uma conta com esse nome
       await login(name.trim());
       setError("");
       navigation.navigate("Generations");
@@ -42,7 +40,6 @@ export default function Login() {
           subtitle="Digite o nome que você usou para criar a conta."
         />
 
-        {/* O "key" faz o alerta aparecer de novo quando a mensagem muda */}
         {error ? <AlertBanner key={error} type="alert" message={error} /> : null}
 
         <Field>

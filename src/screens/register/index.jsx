@@ -7,7 +7,6 @@ import { Button, ButtonText, Field, Input, Label, LinkText, Screen } from "@comp
 import { colors } from "@/theme";
 import * as S from "./style";
 
-// Imagem do ovo de Pokémon (do site PokémonDB)
 const eggImage = { uri: "https://img.pokemondb.net/sprites/home/normal/egg.png" };
 
 export default function Register() {
@@ -23,7 +22,6 @@ export default function Register() {
     }
 
     try {
-      // A API salva a conta. Se o nome já existir, ela devolve um erro.
       await createAccount(name.trim());
       setError("");
       setName("");
@@ -47,7 +45,6 @@ export default function Register() {
           subtitle="É rápido: só precisa de um nome."
         />
 
-        {/* O "key" faz o alerta aparecer de novo quando a mensagem muda */}
         {error ? <AlertBanner key={error} type="alert" message={error} /> : null}
 
         <Field>

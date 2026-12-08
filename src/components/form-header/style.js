@@ -7,7 +7,6 @@ const Container = styled.View`
   margin-bottom: 8px;
 `;
 
-// Círculo atrás da imagem
 const Glow = styled.View`
   width: 130px;
   height: 130px;

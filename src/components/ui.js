@@ -2,13 +2,11 @@ import styled from "styled-components/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors } from "@/theme";
 
-// Fundo escuro padrão das telas da Pokédex
 const Screen = styled(SafeAreaView)`
   flex: 1;
   background-color: ${colors.bg};
 `;
 
-// Centraliza o "carregando" e as mensagens de erro
 const Center = styled.View`
   flex: 1;
   align-items: center;
@@ -17,7 +15,6 @@ const Center = styled.View`
   padding: 24px;
 `;
 
-// Caixa escura de cada parte da tela (descrição, evoluções, mapa...)
 const Card = styled.View`
   gap: 12px;
   padding: 18px;
@@ -27,7 +24,6 @@ const Card = styled.View`
   border-color: ${colors.line};
 `;
 
-// Título pequeno de cada parte da tela (ex: "Evoluções")
 const SectionTitle = styled.Text`
   color: ${colors.muted};
   font-size: 12px;
@@ -36,7 +32,6 @@ const SectionTitle = styled.Text`
   text-transform: uppercase;
 `;
 
-// Botão principal, vermelho
 const Button = styled.TouchableOpacity`
   padding: 14px 24px;
   border-radius: 24px;
@@ -50,7 +45,6 @@ const ButtonText = styled.Text`
   font-weight: 700;
 `;
 
-// Botão com borda, para as ações secundárias
 const OutlineButton = styled.TouchableOpacity`
   padding: 14px 24px;
   border-radius: 24px;
@@ -65,14 +59,12 @@ const OutlineButtonText = styled.Text`
   font-weight: 700;
 `;
 
-// Texto que funciona como link (ex: "Criar conta")
 const LinkText = styled.Text`
   color: ${colors.red};
   font-size: 14px;
   font-weight: 700;
 `;
 
-// Campos dos formulários (entrar e criar conta)
 const Field = styled.View`
   gap: 6px;
 `;

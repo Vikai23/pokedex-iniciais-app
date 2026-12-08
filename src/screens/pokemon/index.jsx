@@ -20,14 +20,10 @@ const Pokemon = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Mostra as imagens na versão shiny (a cor rara) quando for true
   const [shiny, setShiny] = useState(false);
 
-  // Player do grito (o som que o Pokémon faz). Enquanto o Pokémon não chega, fica sem som.
-  // Quando o Pokémon muda, o player troca o som sozinho.
   const cryPlayer = useAudioPlayer(pokemon ? pokemon.cryUrl : null);
 
-  // Toca o grito desde o começo, mesmo se tocar várias vezes seguidas
   function playCry() {
     cryPlayer.seekTo(0);
     cryPlayer.play();
@@ -46,7 +42,6 @@ const Pokemon = () => {
     }
   }
 
-  // Busca os dados quando a tela abre e toda vez que o número do Pokémon mudar
   useEffect(() => {
     load();
   }, [id]);
@@ -54,7 +49,6 @@ const Pokemon = () => {
   if (loading) return <Loading />;
   if (error) return <ErrorMessage message={error} onRetry={load} />;
 
-  // O segundo tipo é opcional (o Charmander, por exemplo, só tem um)
   const types = pokemon.type2 ? [pokemon.type1, pokemon.type2] : [pokemon.type1];
 
   return (
@@ -76,7 +70,6 @@ const Pokemon = () => {
           </S.Types>
 
           <S.Actions>
-            {/* Troca a imagem entre a cor normal e a shiny */}
             <S.Versions>
               <S.Version
                 $active={!shiny}
@@ -95,7 +88,6 @@ const Pokemon = () => {
               </S.Version>
             </S.Versions>
 
-            {/* Toca o grito do Pokémon */}
             <S.CryButton onPress={playCry} accessibilityLabel="Ouvir o grito do Pokémon">
               <FontAwesome6 name="volume-high" size={14} color={colors.text} />
             </S.CryButton>
@@ -125,7 +117,6 @@ const Pokemon = () => {
         <Card>
           <SectionTitle>Evoluções</SectionTitle>
 
-          {/* Uma linha para cada estágio. Tocando, abre a Pokédex dele. */}
           {evolutions.map((evolution) => (
             <S.Evolution
               key={evolution.id}

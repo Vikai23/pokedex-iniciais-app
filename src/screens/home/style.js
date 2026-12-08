@@ -1,7 +1,6 @@
 import styled from "styled-components/native";
 import { colors } from "@/theme";
 
-// Divide a tela em duas partes: o texto em cima e os botões embaixo
 const Content = styled.View`
   flex: 1;
   justify-content: space-between;
@@ -21,7 +20,6 @@ const Starters = styled.View`
   margin-bottom: 20px;
 `;
 
-// Bolinha na cor do tipo com o inicial dentro
 const StarterCircle = styled.View`
   width: 88px;
   height: 88px;

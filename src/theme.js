@@ -1,4 +1,3 @@
-// Cores do app: tema escuro, com o vermelho da Pokédex nos detalhes
 export const colors = {
   red: "#E3364B",
   white: "#FFFFFF",
@@ -10,7 +9,6 @@ export const colors = {
   muted: "#9C9CB0",
 };
 
-// Cor de cada tipo de Pokémon (as mesmas cores que as wikis usam)
 export const typeColor = {
   normal: "#A8A77A",
   fire: "#EE8130",
@@ -32,7 +30,6 @@ export const typeColor = {
   fairy: "#D685AD",
 };
 
-// Nome de cada tipo em português
 export const typeLabel = {
   normal: "Normal",
   fire: "Fogo",
@@ -54,8 +51,6 @@ export const typeLabel = {
   fairy: "Fada",
 };
 
-// Cor do tipo com transparência, pra usar em fundos e bordas.
-// O "alpha" é a transparência em hexadecimal: "26" fica bem fraquinho e "66" fica mais forte.
 export function typeColorAlpha(type, alpha) {
   return typeColor[type] + alpha;
 }

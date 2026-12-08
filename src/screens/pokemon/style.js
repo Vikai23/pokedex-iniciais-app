@@ -3,7 +3,6 @@ import { colors } from "@/theme";
 
 const Scroll = styled.ScrollView``;
 
-// Topo com a imagem do Pokémon, com o fundo na cor do tipo dele
 const Top = styled.View`
   align-items: center;
   gap: 2px;
@@ -27,7 +26,6 @@ const Name = styled.Text`
   font-weight: 900;
 `;
 
-// Círculo atrás da imagem, que dá um brilho na cor do tipo
 const Glow = styled.View`
   width: 210px;
   height: 210px;
@@ -48,7 +46,6 @@ const Types = styled.View`
   gap: 8px;
 `;
 
-// Linha com os botões Normal/Shiny e o do grito
 const Actions = styled.View`
   flex-direction: row;
   align-items: center;
@@ -56,7 +53,6 @@ const Actions = styled.View`
   margin-top: 14px;
 `;
 
-// Botões para trocar a imagem entre a versão normal e a shiny
 const Versions = styled.View`
   flex-direction: row;
   gap: 4px;
@@ -67,7 +63,6 @@ const Versions = styled.View`
   border-color: ${colors.line};
 `;
 
-// O botão escolhido fica na cor do tipo do Pokémon
 const Version = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
@@ -83,7 +78,6 @@ const VersionText = styled.Text`
   font-weight: 800;
 `;
 
-// Botão redondo com o alto-falante, do mesmo tamanho dos botões Normal/Shiny
 const CryButton = styled.TouchableOpacity`
   width: 40px;
   height: 40px;
@@ -95,7 +89,6 @@ const CryButton = styled.TouchableOpacity`
   border-color: ${colors.line};
 `;
 
-// Quadradinhos com altura, peso e geração
 const Stats = styled.View`
   flex-direction: row;
   gap: 10px;
@@ -131,7 +124,6 @@ const Description = styled.Text`
   line-height: 24px;
 `;
 
-// Uma linha para cada estágio da evolução. O que está aberto fica destacado na cor do tipo.
 const Evolution = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;

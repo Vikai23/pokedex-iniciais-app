@@ -1,15 +1,12 @@
 import styled from "styled-components/native";
 import { colors } from "@/theme";
 
-// Fundo escurecido atrás do painel
 const Overlay = styled.View`
   flex: 1;
   justify-content: flex-end;
   background-color: rgba(0, 0, 0, 0.6);
 `;
 
-// Painel que sobe de baixo, igual ao modal.
-// A altura máxima deixa um pedaço da tela de trás aparecendo quando o time é grande.
 const Sheet = styled.View`
   max-height: 92%;
   gap: 14px;
@@ -21,7 +18,6 @@ const Sheet = styled.View`
   border-color: ${colors.line};
 `;
 
-// Botão de fechar no canto, como no modal que o professor ensinou
 const CloseBtn = styled.TouchableOpacity`
   position: absolute;
   top: 18px;
@@ -75,7 +71,6 @@ const Types = styled.View`
   gap: 6px;
 `;
 
-// Abas Mapa, Time e Insígnia
 const Tabs = styled.View`
   flex-direction: row;
   padding: 4px;
@@ -101,7 +96,6 @@ const MapArea = styled.View`
   gap: 10px;
 `;
 
-// Caixa do mapa. O "overflow: hidden" corta o que passar da altura da caixa.
 const MapBox = styled.View`
   width: 100%;
   overflow: hidden;
@@ -113,9 +107,6 @@ const MapImage = styled.Image`
   width: 100%;
 `;
 
-// Bolinha vermelha que marca a cidade no mapa.
-// Aqui precisa de position absolute: é o único jeito de colocar a marca em cima da imagem.
-// As margens negativas deixam o centro da bolinha bem em cima da cidade.
 const Marker = styled.View`
   position: absolute;
   width: 18px;
@@ -183,12 +174,10 @@ const TeamGames = styled.Text`
   font-size: 12px;
 `;
 
-// Lista do time. O "flex-shrink" deixa ela encolher (e rolar) quando não cabe no painel.
 const TeamList = styled.ScrollView`
   flex-shrink: 1;
 `;
 
-// Uma linha para cada Pokémon do time
 const TeamRow = styled.View`
   flex-direction: row;
   align-items: center;
@@ -208,7 +197,6 @@ const TeamInfo = styled.View`
   gap: 4px;
 `;
 
-// Nome de um lado e nível do outro
 const TeamTop = styled.View`
   flex-direction: row;
   align-items: center;
@@ -232,7 +220,6 @@ const TeamNote = styled.Text`
   font-size: 12px;
 `;
 
-// Linha de evolução com as imagens pequenas e as setinhas entre elas
 const Evolutions = styled.View`
   flex-direction: row;
   align-items: center;
@@ -245,7 +232,6 @@ const Stage = styled.View`
   margin-right: 4px;
 `;
 
-// Bolinha de cada estágio. O Pokémon do time ganha a borda vermelha.
 const StageBox = styled.View`
   width: 34px;
   height: 34px;

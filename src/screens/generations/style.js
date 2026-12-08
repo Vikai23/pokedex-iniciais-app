@@ -31,7 +31,6 @@ const Card = styled.TouchableOpacity`
   border-color: ${colors.line};
 `;
 
-// Bolinha vermelha com o número da geração
 const NumberCircle = styled.View`
   width: 46px;
   height: 46px;
@@ -69,7 +68,6 @@ const Starters = styled.View`
   margin-top: 10px;
 `;
 
-// Bolinha na cor do tipo (planta, fogo ou água) com o inicial dentro
 const StarterCircle = styled.View`
   width: 52px;
   height: 52px;

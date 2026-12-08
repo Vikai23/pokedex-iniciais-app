@@ -4,14 +4,12 @@ import { Button, ButtonText, OutlineButton, OutlineButtonText, Screen } from "@c
 import { typeColorAlpha } from "@/theme";
 import * as S from "./style";
 
-// Os 3 iniciais de Kanto que aparecem de enfeite no topo da tela
 const kantoStarters = [
   { id: 1, type: "grass" },
   { id: 4, type: "fire" },
   { id: 7, type: "water" },
 ];
 
-// Tela de entrada do app
 export default function Home() {
   const navigation = useNavigation();
 

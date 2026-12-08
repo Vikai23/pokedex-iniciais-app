@@ -50,7 +50,6 @@ const ChooseTitle = styled.Text`
   font-weight: 800;
 `;
 
-// Linha com as 3 bolinhas dos iniciais
 const Choices = styled.View`
   flex-direction: row;
   justify-content: space-around;
@@ -61,7 +60,6 @@ const Choice = styled.TouchableOpacity`
   gap: 6px;
 `;
 
-// A bolinha do inicial escolhido ganha a borda na cor do tipo
 const ChoiceCircle = styled.View`
   width: 76px;
   height: 76px;
@@ -84,7 +82,6 @@ const ChoiceName = styled.Text`
   font-weight: ${(props) => (props.$active ? "800" : "600")};
 `;
 
-// Cartão grande do inicial escolhido
 const StarterCard = styled.View`
   align-items: center;
   gap: 6px;
@@ -95,7 +92,6 @@ const StarterCard = styled.View`
   border-color: ${(props) => props.$border};
 `;
 
-// Linha com a seta da esquerda, a imagem e a seta da direita
 const ArtRow = styled.View`
   flex-direction: row;
   align-items: center;
@@ -116,7 +112,6 @@ const ArrowButton = styled.TouchableOpacity`
   opacity: ${(props) => (props.disabled ? 0.3 : 1)};
 `;
 
-// Círculo atrás da imagem, que dá um brilho na cor do tipo
 const Glow = styled.View`
   width: 170px;
   height: 170px;
@@ -144,7 +139,6 @@ const StarterName = styled.Text`
   font-weight: 900;
 `;
 
-// A altura mínima evita que o cartão fique pulando de tamanho quando troca o inicial
 const StarterText = styled.Text`
   color: ${colors.text};
   font-size: 15px;
@@ -154,7 +148,6 @@ const StarterText = styled.Text`
   margin-top: 8px;
 `;
 
-// Botão na cor do tipo (planta, fogo ou água)
 const SeeButton = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
@@ -182,7 +175,6 @@ const Small = styled.Text`
   font-size: 12px;
 `;
 
-// Caixa do mapa. O "overflow: hidden" corta o que passar da altura da caixa.
 const MapBox = styled.View`
   width: 100%;
   overflow: hidden;
@@ -194,7 +186,6 @@ const MapImage = styled.Image`
   width: 100%;
 `;
 
-// Uma linha para cada treinador (líder de ginásio ou Elite dos 4). Tocando, abre o mapa.
 const Leader = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
@@ -204,7 +195,6 @@ const Leader = styled.TouchableOpacity`
   border-top-color: ${colors.line};
 `;
 
-// Sprite do treinador, igual ao dos jogos
 const LeaderSprite = styled.Image`
   width: 52px;
   height: 52px;

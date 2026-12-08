@@ -8,7 +8,6 @@ import { Screen } from "@components/ui";
 import { colors, typeColorAlpha } from "@/theme";
 import * as S from "./style";
 
-// Lista das 5 gerações. Tocando em uma, abre a tela para escolher o inicial dela.
 const Generations = () => {
   const navigation = useNavigation();
 
@@ -30,7 +29,6 @@ const Generations = () => {
     }
   }
 
-  // Busca os dados na API quando a tela abre
   useEffect(() => {
     load();
   }, []);
@@ -56,7 +54,6 @@ const Generations = () => {
               <S.Region>{item.region}</S.Region>
               <S.Games numberOfLines={1}>{item.games}</S.Games>
               <S.Starters>
-                {/* Só os iniciais desta geração */}
                 {starters
                   .filter((starter) => starter.generation === item.id)
                   .map((starter) => (

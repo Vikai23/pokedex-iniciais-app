@@ -9,7 +9,6 @@ import { colors } from "@/theme";
 
 const Stack = createNativeStackNavigator()
 
-// Cabeçalho escuro, da mesma cor do fundo das telas da Pokédex
 const headerOptions = {
   headerStyle: { backgroundColor: colors.bg },
   headerTintColor: colors.text,

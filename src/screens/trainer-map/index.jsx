@@ -5,22 +5,15 @@ import TypeBadge from "@components/type-badge";
 import { colors } from "@/theme";
 import * as S from "./style";
 
-// Painel que abre por cima da tela da geração, igual ao mapa da região no jogo:
-// mostra o treinador, a cidade marcada no mapa, o time dele e a insígnia do ginásio.
-// As setas passam de um treinador para o outro, como o cursor do mapa.
 const TrainerMap = () => {
   const navigation = useNavigation();
   const { trainers, index, map, teamGames } = useRoute().params;
 
-  // Posição do treinador que está aparecendo na lista
   const [current, setCurrent] = useState(index);
-  // Aba escolhida: "map" (Mapa), "team" (Time) ou "badge" (Insígnia)
   const [tab, setTab] = useState("map");
 
   const trainer = trainers[current];
 
-  // Só os líderes de ginásio dão insígnia. Se a aba Insígnia estava aberta
-  // e as setas chegam na Elite dos 4, o painel volta para o mapa.
   const hasBadge = Boolean(trainer.badgeName);
   const currentTab = tab === "badge" && !hasBadge ? "map" : tab;
 
@@ -75,7 +68,6 @@ const TrainerMap = () => {
           <>
             <S.TeamGames>Time em {teamGames}, na ordem da batalha.</S.TeamGames>
 
-            {/* Se o time não couber na tela, a lista rola */}
             <S.TeamList contentContainerStyle={{ gap: 8 }}>
               {trainer.team.map((pokemon) => (
                 <S.TeamRow key={pokemon.id}>
@@ -88,7 +80,6 @@ const TrainerMap = () => {
                     </S.TeamTop>
                     {pokemon.note ? <S.TeamNote>{pokemon.note}</S.TeamNote> : null}
 
-                    {/* Linha de evolução. O Pokémon do time fica com a borda vermelha. */}
                     {pokemon.evolutions.length === 1 ? (
                       <S.TeamNote>Não evolui</S.TeamNote>
                     ) : (
@@ -114,15 +105,12 @@ const TrainerMap = () => {
 
         {currentTab === "map" ? (
           <S.MapArea>
-            {/* A caixa tem o tamanho da parte visível do mapa e esconde o que passar dela */}
             <S.MapBox style={{ aspectRatio: map.width / map.visibleHeight }}>
               <S.MapImage
                 source={{ uri: map.url }}
                 style={{ aspectRatio: map.width / map.height }}
                 resizeMode="stretch"
               />
-              {/* A marca fica em cima da cidade. A posição é em porcentagem do tamanho do mapa,
-                  então ela fica no lugar certo em qualquer tamanho de tela. */}
               {trainer.mapX !== null ? (
                 <S.Marker
                   style={{
@@ -133,7 +121,6 @@ const TrainerMap = () => {
               ) : null}
             </S.MapBox>
 
-            {/* Barra com o nome do lugar, igual a do mapa do jogo */}
             <S.PlaceBar>
               <FontAwesome6 name="location-dot" size={14} color={colors.red} />
               <S.PlaceName>{trainer.place}</S.PlaceName>

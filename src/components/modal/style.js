@@ -1,7 +1,6 @@
 import styled from "styled-components/native";
 import { colors } from "@/theme";
 
-// Fundo escurecido atrás do modal
 const Overlay = styled.View`
     flex: 1;
     justify-content: flex-end;
