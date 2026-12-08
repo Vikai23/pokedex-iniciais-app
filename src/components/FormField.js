@@ -3,9 +3,6 @@ import { FontAwesome6 } from "@expo/vector-icons";
 import { COLORS } from "@theme/colors";
 import { RADIUS, SPACING, TOUCH_SIZE } from "@theme/spacing";
 
-// Campo do formulário: o rótulo em cima, o campo no meio e a mensagem de erro logo embaixo.
-// Se receber "children", mostra eles no lugar da caixa de texto (ex: a escolha da espécie).
-// O resto das props (value, onChangeText, keyboardType...) vai direto para o TextInput.
 export default function FormField({ label, error, children, ...inputProps }) {
   return (
     <View style={styles.field}>
@@ -49,7 +46,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.line,
   },
-  // Borda vermelha no campo com problema
   inputError: {
     borderColor: COLORS.redLight,
   },

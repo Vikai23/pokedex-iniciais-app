@@ -2,7 +2,6 @@ import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 
-// Caixa escura com um título pequeno em cima (ex: "Descrição" ou "Evoluções")
 export default function SectionCard({ title, children }) {
   return (
     <View style={styles.card}>

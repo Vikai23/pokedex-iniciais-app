@@ -13,17 +13,14 @@ import { getTeam } from "@storage/team-storage";
 import { COLORS } from "@theme/colors";
 import { RADIUS, SPACING, TOUCH_SIZE } from "@theme/spacing";
 
-// Imagem local que aparece quando o time está vazio
 const EMPTY_IMAGE = require("@assets/images/torchic.png");
 
-// Opções do filtro da lista
 const FILTERS = [
   { value: "all", label: "Todos" },
   { value: "caught", label: "Capturados" },
   { value: "wanted", label: "Quero capturar" },
 ];
 
-// Tela principal: a lista do "Meu time", com busca, filtro e o botão de adicionar
 export default function HomeScreen({ navigation, route }) {
   const [team, setTeam] = useState([]);
   const [search, setSearch] = useState("");
@@ -31,7 +28,6 @@ export default function HomeScreen({ navigation, route }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Mensagem de sucesso que chega do formulário ou dos detalhes (ex: "Chama entrou no seu time!")
   const feedback = route.params?.feedback;
 
   async function loadTeam() {
@@ -45,21 +41,17 @@ export default function HomeScreen({ navigation, route }) {
     }
   }
 
-  // Lê o time quando a tela abre e toda vez que ela volta a aparecer
-  // (depois de salvar, editar ou excluir), para a lista estar sempre atualizada
   useEffect(() => {
     const unsubscribe = navigation.addListener("focus", loadTeam);
     return unsubscribe;
   }, [navigation]);
 
-  // A mensagem de sucesso some sozinha depois de 3 segundos
   useEffect(() => {
     if (!feedback) return;
     const timer = setTimeout(() => navigation.setParams({ feedback: null }), 3000);
     return () => clearTimeout(timer);
   }, [feedback, navigation]);
 
-  // Botão "Pokédex" no canto do header, que abre a parte da Pokédex dos iniciais
   useEffect(() => {
     navigation.setOptions({
       headerRight: () => (
@@ -76,7 +68,6 @@ export default function HomeScreen({ navigation, route }) {
     });
   }, [navigation]);
 
-  // Busca pelo apelido ou pelo nome da espécie, e filtro pelo status
   const searchText = search.trim().toLowerCase();
   const visibleTeam = team.filter((member) => {
     const speciesName = getPokemon(member.speciesId).name.toLowerCase();
@@ -103,7 +94,6 @@ export default function HomeScreen({ navigation, route }) {
     <Screen>
       <View style={styles.top}>
         {error ? <AlertBanner type="danger" message={error} /> : null}
-        {/* O "key" faz a faixa aparecer de novo quando chega outra mensagem */}
         {feedback ? <AlertBanner key={feedback} type="success" message={feedback} /> : null}
 
         <View style={styles.searchBox}>
@@ -171,7 +161,6 @@ export default function HomeScreen({ navigation, route }) {
         }
       />
 
-      {/* A ação principal fica embaixo, perto do polegar */}
       <View style={styles.bottomBar}>
         <PrimaryButton
           label="Adicionar Pokémon"

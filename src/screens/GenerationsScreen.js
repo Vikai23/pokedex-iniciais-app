@@ -5,11 +5,9 @@ import { getGenerations, getImageUrl, getStarters } from "@data/pokedex";
 import { COLORS, getTypeColor } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 
-// Pokédex: lista das 5 gerações. Tocando em uma, abre a tela com os iniciais dela.
 export default function GenerationsScreen({ navigation }) {
   const generations = getGenerations();
 
-  // Um cartão para cada geração, com as bolinhas dos 3 iniciais
   function renderGeneration({ item }) {
     return (
       <TouchableOpacity
@@ -104,7 +102,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.line,
   },
-  // Bolinha vermelha com o número da geração
   numberCircle: {
     width: 46,
     height: 46,
@@ -136,7 +133,6 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     marginTop: SPACING.sm + 2,
   },
-  // Bolinha na cor do tipo (planta, fogo ou água) com o inicial dentro
   starterCircle: {
     width: 52,
     height: 52,

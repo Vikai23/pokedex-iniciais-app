@@ -2,8 +2,6 @@ import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { COLORS } from "@theme/colors";
 import { SPACING, TOUCH_SIZE } from "@theme/spacing";
 
-// Botão em forma de pílula para escolher uma opção (ex: o filtro "Capturados"
-// ou a geração na escolha da espécie). O escolhido fica vermelho.
 export default function FilterChip({ label, active, onPress }) {
   return (
     <TouchableOpacity

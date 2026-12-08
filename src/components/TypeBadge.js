@@ -1,8 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { COLORS, TYPE_COLORS, TYPE_LABELS } from "@theme/colors";
 
-// Etiqueta colorida com o tipo do Pokémon (ex: Planta, Fogo, Água).
-// A cor do fundo muda com o tipo, por isso ela vem junto no "style".
 export default function TypeBadge({ type }) {
   return (
     <View style={[styles.badge, { backgroundColor: TYPE_COLORS[type] }]}>

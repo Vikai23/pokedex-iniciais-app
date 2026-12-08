@@ -3,8 +3,6 @@ import TypeBadge from "@components/TypeBadge";
 import { COLORS } from "@theme/colors";
 import { SPACING } from "@theme/spacing";
 
-// Linha de um treinador (líder de ginásio ou Elite dos 4): sprite, nome, um texto curto e os tipos.
-// Tocando, a tela abre o painel com o mapa.
 export default function TrainerRow({ trainer, subtitle, onPress }) {
   return (
     <TouchableOpacity

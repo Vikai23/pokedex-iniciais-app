@@ -1,7 +1,6 @@
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { COLORS } from "@theme/colors";
 
-// "Carregando" no meio da tela, enquanto os dados são lidos do celular
 export default function Loading() {
   return (
     <View style={styles.center}>

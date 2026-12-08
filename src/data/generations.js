@@ -1,6 +1,3 @@
-// As 5 primeiras gerações: jogos, remakes, onde conseguir os iniciais e o mapa da região.
-// Os mapas são imagens do Serebii.net. "mapVisibleHeight" é quanto da altura do mapa aparece
-// (null mostra a imagem inteira). "teamGames" diz de quais jogos são os times dos treinadores.
 export const GENERATIONS = [
   {
     id: 1,

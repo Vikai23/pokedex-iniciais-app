@@ -1,7 +1,3 @@
-// Líderes de ginásio e Elite dos 4 de cada geração, com o time de cada um.
-// "mapX" e "mapY" são a posição da cidade na imagem do mapa, em pixels (null quando
-// o lugar não aparece no mapa). Os sprites são do Pokémon Showdown e as insígnias do PokeAPI.
-// Os times são do primeiro jogo de cada geração e "evolutions" é a linha de evolução.
 export const GYM_LEADERS = [
   {
     generation: 1,
@@ -729,7 +725,6 @@ export const GYM_LEADERS = [
   },
 ];
 
-// Os 4 membros da Elite dos 4 de cada geração, na ordem em que são enfrentados.
 export const ELITE_FOUR = [
   {
     generation: 1,

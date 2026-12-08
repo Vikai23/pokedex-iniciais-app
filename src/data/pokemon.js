@@ -1,6 +1,3 @@
-// Os 15 iniciais das gerações 1 a 5 e as evoluções deles (45 Pokémon), com a descrição em português.
-// "firstStageId" liga os Pokémon da mesma linha de evolução e "evolutionLevel" é o nível
-// em que ele evolui (null no primeiro estágio). Altura em metros e peso em quilos.
 export const POKEMON = [
   {
     id: 1,

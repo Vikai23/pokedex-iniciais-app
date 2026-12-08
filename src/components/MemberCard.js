@@ -5,10 +5,7 @@ import { getImageUrl, getPokemon, getShinyImageUrl } from "@data/pokedex";
 import { COLORS, getTypeColor } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 
-// Linha de um Pokémon do time na lista: imagem, apelido, espécie, nível, jogo e status.
-// Tocando, a tela abre os detalhes dele.
 export default function MemberCard({ member, onPress }) {
-  // A espécie (Charmander, Piplup...) vem dos dados da Pokédex pelo número salvo
   const species = getPokemon(member.speciesId);
   const mainType = species.types[0];
   const imageUrl = member.shiny ? getShinyImageUrl(species.name) : getImageUrl(species.name);
@@ -58,7 +55,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.line,
   },
-  // Bolinha na cor do tipo da espécie
   imageCircle: {
     width: 64,
     height: 64,

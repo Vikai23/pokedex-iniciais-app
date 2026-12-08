@@ -6,21 +6,14 @@ import { getImageUrl } from "@data/pokedex";
 import { COLORS } from "@theme/colors";
 import { RADIUS, SPACING, TOUCH_SIZE } from "@theme/spacing";
 
-// Painel que abre por cima da tela da geração, igual ao mapa da região no jogo:
-// mostra o treinador, a cidade marcada no mapa, o time dele e a insígnia do ginásio.
-// As setas passam de um treinador para o outro, como o cursor do mapa.
 export default function TrainerMapScreen({ navigation, route }) {
   const { trainers, index, map, teamGames } = route.params;
 
-  // Posição do treinador que está aparecendo na lista
   const [current, setCurrent] = useState(index);
-  // Aba escolhida: "map" (Mapa), "team" (Time) ou "badge" (Insígnia)
   const [tab, setTab] = useState("map");
 
   const trainer = trainers[current];
 
-  // Só os líderes de ginásio dão insígnia. Se a aba Insígnia estava aberta
-  // e as setas chegam na Elite dos 4, o painel volta para o mapa.
   const hasBadge = Boolean(trainer.badgeName);
   const currentTab = tab === "badge" && !hasBadge ? "map" : tab;
 
@@ -77,15 +70,12 @@ export default function TrainerMapScreen({ navigation, route }) {
 
         {currentTab === "map" ? (
           <View style={styles.mapArea}>
-            {/* A caixa tem o tamanho da parte visível do mapa e esconde o que passar dela */}
             <View style={[styles.mapBox, { aspectRatio: map.width / map.visibleHeight }]}>
               <Image
                 source={{ uri: map.url }}
                 style={[styles.mapImage, { aspectRatio: map.width / map.height }]}
                 resizeMode="stretch"
               />
-              {/* A marca fica em cima da cidade. A posição é em porcentagem do tamanho do mapa,
-                  então ela fica no lugar certo em qualquer tamanho de tela. */}
               {trainer.mapX !== null ? (
                 <View
                   style={[
@@ -99,7 +89,6 @@ export default function TrainerMapScreen({ navigation, route }) {
               ) : null}
             </View>
 
-            {/* Barra com o nome do lugar, igual a do mapa do jogo */}
             <View style={styles.placeBar}>
               <FontAwesome6 name="location-dot" size={14} color={COLORS.red} />
               <Text style={styles.placeName}>{trainer.place}</Text>
@@ -111,7 +100,6 @@ export default function TrainerMapScreen({ navigation, route }) {
           <>
             <Text style={styles.small}>Time em {teamGames}, na ordem da batalha.</Text>
 
-            {/* Se o time não couber na tela, a lista rola */}
             <ScrollView style={styles.teamList} contentContainerStyle={styles.teamListContent}>
               {trainer.team.map((pokemon, teamIndex) => (
                 <View key={`${teamIndex}-${pokemon.name}`} style={styles.teamRow}>
@@ -128,7 +116,6 @@ export default function TrainerMapScreen({ navigation, route }) {
                     </View>
                     {pokemon.note ? <Text style={styles.small}>{pokemon.note}</Text> : null}
 
-                    {/* Linha de evolução. O Pokémon do time fica com a borda vermelha. */}
                     {pokemon.evolutions.length === 1 ? (
                       <Text style={styles.small}>Não evolui</Text>
                     ) : (
@@ -196,13 +183,11 @@ export default function TrainerMapScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  // Fundo escurecido atrás do painel
   overlay: {
     flex: 1,
     justifyContent: "flex-end",
     backgroundColor: "rgba(0, 0, 0, 0.6)",
   },
-  // Painel que sobe de baixo. A altura máxima deixa um pedaço da tela de trás aparecendo.
   sheet: {
     maxHeight: "92%",
     gap: SPACING.md + 2,
@@ -253,7 +238,6 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 6,
   },
-  // O "x" fica no canto de cima, dentro da própria linha do cabeçalho
   closeButton: {
     width: TOUCH_SIZE,
     height: TOUCH_SIZE,
@@ -261,7 +245,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "flex-start",
   },
-  // Abas Mapa, Time e Insígnia
   tabs: {
     flexDirection: "row",
     padding: SPACING.xs,
@@ -289,7 +272,6 @@ const styles = StyleSheet.create({
   mapArea: {
     gap: SPACING.sm + 2,
   },
-  // Caixa do mapa. O "overflow: hidden" corta o que passar da altura da caixa.
   mapBox: {
     width: "100%",
     overflow: "hidden",
@@ -299,9 +281,6 @@ const styles = StyleSheet.create({
   mapImage: {
     width: "100%",
   },
-  // Bolinha vermelha que marca a cidade no mapa.
-  // Aqui precisa de position absolute: é o único jeito de colocar a marca em cima da imagem.
-  // As margens negativas deixam o centro da bolinha bem em cima da cidade.
   marker: {
     position: "absolute",
     width: 18,
@@ -332,7 +311,6 @@ const styles = StyleSheet.create({
     color: COLORS.muted,
     fontSize: 12,
   },
-  // Lista do time. O "flexShrink" deixa ela encolher (e rolar) quando não cabe no painel.
   teamList: {
     flexShrink: 1,
   },
@@ -356,7 +334,6 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: SPACING.xs,
   },
-  // Nome de um lado e nível do outro
   teamTop: {
     flexDirection: "row",
     alignItems: "center",
@@ -372,7 +349,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "800",
   },
-  // Linha de evolução com as imagens pequenas e as setinhas entre elas
   evolutions: {
     flexDirection: "row",
     alignItems: "center",
@@ -383,7 +359,6 @@ const styles = StyleSheet.create({
     gap: SPACING.xs,
     marginRight: SPACING.xs,
   },
-  // Bolinha de cada estágio. O Pokémon do time ganha a borda vermelha.
   stageBox: {
     width: 34,
     height: 34,

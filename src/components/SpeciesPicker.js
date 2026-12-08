@@ -5,13 +5,10 @@ import { getAllPokemon, getGenerations, getImageUrl, getPokemon } from "@data/po
 import { COLORS } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 
-// Escolha da espécie no formulário: primeiro a geração, depois um dos 9 Pokémon dela.
-// "selectedId" é o número do Pokémon escolhido e "onSelect" avisa a tela quando ele muda.
 export default function SpeciesPicker({ selectedId, onSelect }) {
   const generations = getGenerations();
   const selected = selectedId ? getPokemon(selectedId) : null;
 
-  // Geração que está aparecendo: a do Pokémon já escolhido (na edição) ou a primeira
   const [generationId, setGenerationId] = useState(selected ? selected.generation : 1);
   const pokemonList = getAllPokemon().filter((pokemon) => pokemon.generation === generationId);
 
@@ -84,7 +81,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: COLORS.line,
   },
-  // O escolhido ganha a borda vermelha
   circleActive: {
     borderColor: COLORS.red,
     backgroundColor: COLORS.panelLight,

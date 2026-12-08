@@ -16,8 +16,6 @@ import { COLORS, getTypeColor } from "@theme/colors";
 import { RADIUS, SPACING, TOUCH_SIZE } from "@theme/spacing";
 import { formatNumber } from "@utils/format";
 
-// Tela de uma geração: escolher o inicial, onde conseguir eles,
-// o mapa da região, os líderes de ginásio e a Elite dos 4
 export default function GenerationScreen({ navigation, route }) {
   const { generationId } = route.params;
 
@@ -26,10 +24,8 @@ export default function GenerationScreen({ navigation, route }) {
   const gymLeaders = getGymLeaders(generationId);
   const eliteFour = getEliteFour(generationId);
 
-  // Posição do inicial escolhido na lista (0, 1 ou 2)
   const [current, setCurrent] = useState(0);
 
-  // Coloca o nome da região no título da tela
   useEffect(() => {
     navigation.setOptions({ title: generation.region });
   }, [navigation, generation]);
@@ -37,11 +33,8 @@ export default function GenerationScreen({ navigation, route }) {
   const starter = starters[current];
   const starterType = starter.types[0];
 
-  // Altura do mapa que aparece na tela. Se não tiver "mapVisibleHeight", mostra a imagem inteira.
   const mapVisibleHeight = generation.mapVisibleHeight ?? generation.mapHeight;
 
-  // Líderes e Elite dos 4 numa lista só, no formato que o painel do mapa usa.
-  // Assim as setas do painel passam por todos eles, um depois do outro.
   const trainers = [
     ...gymLeaders.map((leader) => ({
       ...leader,
@@ -55,7 +48,6 @@ export default function GenerationScreen({ navigation, route }) {
     })),
   ];
 
-  // Abre o painel com o mapa, começando pelo treinador tocado
   function openTrainer(index) {
     navigation.navigate("TrainerMap", {
       trainers,
@@ -77,7 +69,6 @@ export default function GenerationScreen({ navigation, route }) {
           <Text style={styles.label}>Geração {generation.id}</Text>
           <Text style={styles.region}>{generation.region}</Text>
           <Text style={styles.games}>{generation.games}</Text>
-          {/* A Unova não tem remake, então essa linha só aparece quando tem */}
           {generation.remakes ? (
             <Text style={styles.games}>
               <Text style={styles.remakesLabel}>Remakes: </Text>
@@ -88,7 +79,6 @@ export default function GenerationScreen({ navigation, route }) {
 
         <Text style={styles.chooseTitle}>Escolha seu inicial</Text>
 
-        {/* As 3 bolinhas com os iniciais. Tocando em uma, ela vira a escolhida. */}
         <View style={styles.choices}>
           {starters.map((item, index) => {
             const active = index === current;
@@ -123,7 +113,6 @@ export default function GenerationScreen({ navigation, route }) {
           })}
         </View>
 
-        {/* Cartão grande do inicial escolhido, com o fundo na cor do tipo dele */}
         <View
           style={[
             styles.starterCard,
@@ -168,7 +157,6 @@ export default function GenerationScreen({ navigation, route }) {
           <TypeBadge type={starterType} />
           <Text style={styles.starterText}>{starter.description}</Text>
 
-          {/* Botão na cor do tipo (planta, fogo ou água) */}
           <TouchableOpacity
             style={[styles.seeButton, { backgroundColor: getTypeColor(starterType) }]}
             onPress={() => navigation.navigate("Pokemon", { pokemonId: starter.id })}
@@ -184,7 +172,6 @@ export default function GenerationScreen({ navigation, route }) {
         </SectionCard>
 
         <SectionCard title="Mapa da região">
-          {/* A caixa tem o tamanho da parte visível e esconde o que passar dela */}
           <View style={[styles.mapBox, { aspectRatio: generation.mapWidth / mapVisibleHeight }]}>
             <Image
               source={{ uri: generation.mapUrl }}
@@ -265,7 +252,6 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     marginTop: SPACING.sm,
   },
-  // Linha com as 3 bolinhas dos iniciais
   choices: {
     flexDirection: "row",
     justifyContent: "space-around",
@@ -274,7 +260,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
   },
-  // A bolinha do inicial escolhido ganha o fundo e a borda na cor do tipo
   choiceCircle: {
     width: 76,
     height: 76,
@@ -306,7 +291,6 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.xl,
     borderWidth: 1,
   },
-  // Linha com a seta da esquerda, a imagem e a seta da direita
   artRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -327,7 +311,6 @@ const styles = StyleSheet.create({
   arrowDisabled: {
     opacity: 0.3,
   },
-  // Círculo atrás da imagem, que dá um brilho na cor do tipo
   glow: {
     width: 170,
     height: 170,
@@ -350,7 +333,6 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "900",
   },
-  // A altura mínima evita que o cartão fique pulando de tamanho quando troca o inicial
   starterText: {
     color: COLORS.text,
     fontSize: 15,
@@ -383,7 +365,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
   },
-  // Caixa do mapa. O "overflow: hidden" corta o que passar da altura da caixa.
   mapBox: {
     width: "100%",
     overflow: "hidden",

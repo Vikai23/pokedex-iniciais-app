@@ -2,8 +2,6 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "@theme/colors";
 import { SPACING } from "@theme/spacing";
 
-// Mensagem para quando não tem nada para mostrar (ex: o time ainda vazio).
-// "image" é uma imagem local, vinda de um require.
 export default function EmptyState({ image, title, message }) {
   return (
     <View style={styles.container}>

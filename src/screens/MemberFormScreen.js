@@ -21,13 +21,10 @@ import { RADIUS, SPACING } from "@theme/spacing";
 import { STATUS_OPTIONS } from "@utils/member-status";
 import { GAME_MAX_LENGTH, NICKNAME_MAX_LENGTH, validateMember } from "@utils/validate-member";
 
-// Formulário do time. Serve para criar e para editar:
-// se a tela recebeu um "memberId", ela abre com os dados desse Pokémon preenchidos.
 export default function MemberFormScreen({ navigation, route }) {
   const memberId = route.params?.memberId;
   const isEditing = Boolean(memberId);
 
-  // Um estado para cada campo (inputs controlados: o valor sempre vem do estado)
   const [nickname, setNickname] = useState("");
   const [speciesId, setSpeciesId] = useState(null);
   const [level, setLevel] = useState("");
@@ -35,18 +32,15 @@ export default function MemberFormScreen({ navigation, route }) {
   const [status, setStatus] = useState("caught");
   const [shiny, setShiny] = useState(false);
 
-  // Mensagens de erro de cada campo, e o erro ao ler ou gravar no celular
   const [errors, setErrors] = useState({});
   const [storageError, setStorageError] = useState("");
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
 
-  // Título do header: "Novo Pokémon" ou "Editar Pokémon"
   useEffect(() => {
     navigation.setOptions({ title: isEditing ? "Editar Pokémon" : "Novo Pokémon" });
   }, [navigation, isEditing]);
 
-  // Na edição, preenche os campos com o que está salvo no celular
   useEffect(() => {
     if (!isEditing) return;
 
@@ -71,7 +65,6 @@ export default function MemberFormScreen({ navigation, route }) {
     loadMember();
   }, [memberId, isEditing]);
 
-  // Quando a pessoa mexe num campo, a mensagem de erro dele some
   function clearError(field) {
     if (errors[field]) {
       setErrors({ ...errors, [field]: null });
@@ -79,7 +72,6 @@ export default function MemberFormScreen({ navigation, route }) {
   }
 
   async function save() {
-    // Primeiro valida. Se tiver erro, mostra embaixo de cada campo e não salva.
     const newErrors = validateMember({ nickname, speciesId, level, game });
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
@@ -97,7 +89,6 @@ export default function MemberFormScreen({ navigation, route }) {
     try {
       if (isEditing) {
         await updateMember(memberId, data);
-        // Volta para os detalhes, que já mostram os dados novos e o aviso de sucesso
         navigation.popTo("MemberDetails", { memberId, feedback: "Alterações salvas." });
       } else {
         await createMember(data);
@@ -119,7 +110,6 @@ export default function MemberFormScreen({ navigation, route }) {
 
   return (
     <Screen>
-      {/* Sobe o conteúdo quando o teclado abre, para ele não cobrir os campos e o botão */}
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : "height"}

@@ -1,4 +1,3 @@
-// Regras do formulário de um Pokémon do time
 export const NICKNAME_MIN_LENGTH = 2;
 export const NICKNAME_MAX_LENGTH = 20;
 export const GAME_MIN_LENGTH = 2;
@@ -6,9 +5,6 @@ export const GAME_MAX_LENGTH = 40;
 export const LEVEL_MIN = 1;
 export const LEVEL_MAX = 100;
 
-// Confere os campos antes de salvar.
-// Devolve um objeto com a mensagem de erro de cada campo errado (ex: { level: "..." }).
-// Se voltar vazio, está tudo certo.
 export function validateMember(values) {
   const errors = {};
 
@@ -23,7 +19,6 @@ export function validateMember(values) {
     errors.speciesId = "Escolha qual Pokémon ele é.";
   }
 
-  // O nível chega como texto do campo; Number() transforma em número
   const levelText = values.level.trim();
   const level = Number(levelText);
   if (!levelText) {

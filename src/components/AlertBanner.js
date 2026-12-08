@@ -4,15 +4,12 @@ import { FontAwesome6 } from "@expo/vector-icons";
 import { ALERT_COLORS } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 
-// Ícone e título de cada tipo de aviso
 const TYPES = {
   danger: { icon: "circle-exclamation", label: "Erro" },
   success: { icon: "circle-check", label: "Pronto" },
   info: { icon: "circle-info", label: "Aviso" },
 };
 
-// Faixa de aviso: erro (vermelha), sucesso (verde) ou informação (azul).
-// O "x" esconde a faixa. Se a tela passar "onClose", ela também fica sabendo.
 export default function AlertBanner({ type = "info", message, onClose }) {
   const [visible, setVisible] = useState(true);
   if (!visible) return null;
@@ -32,7 +29,6 @@ export default function AlertBanner({ type = "info", message, onClose }) {
         <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
         <Text style={[styles.message, { color: colors.text }]}>{message}</Text>
       </View>
-      {/* O hitSlop aumenta a área de toque do "x" sem aumentar o desenho */}
       <TouchableOpacity
         onPress={close}
         hitSlop={14}

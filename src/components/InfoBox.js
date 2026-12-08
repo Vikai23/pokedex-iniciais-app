@@ -2,8 +2,6 @@ import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 
-// Quadradinho com um dado curto, como "Altura 0,7 m" ou "Nível 16".
-// Fica um do lado do outro dentro de uma linha (o "flex: 1" divide o espaço igual).
 export default function InfoBox({ label, value }) {
   return (
     <View style={styles.box}>

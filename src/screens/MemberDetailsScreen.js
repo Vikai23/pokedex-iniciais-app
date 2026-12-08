@@ -15,7 +15,6 @@ import { COLORS, getTypeColor } from "@theme/colors";
 import { RADIUS, SPACING } from "@theme/spacing";
 import { formatNumber } from "@utils/format";
 
-// Detalhes de um Pokémon do time. Recebe o "memberId" da lista e tem as ações de editar e excluir.
 export default function MemberDetailsScreen({ navigation, route }) {
   const { memberId } = route.params;
   const feedback = route.params?.feedback;
@@ -35,20 +34,17 @@ export default function MemberDetailsScreen({ navigation, route }) {
     }
   }
 
-  // Lê o Pokémon quando a tela abre e quando ela volta a aparecer (depois da edição)
   useEffect(() => {
     const unsubscribe = navigation.addListener("focus", loadMember);
     return unsubscribe;
   }, [navigation, memberId]);
 
-  // O aviso de "Alterações salvas" some sozinho depois de 3 segundos
   useEffect(() => {
     if (!feedback) return;
     const timer = setTimeout(() => navigation.setParams({ feedback: null }), 3000);
     return () => clearTimeout(timer);
   }, [feedback, navigation]);
 
-  // Pergunta antes de apagar. O Alert tem duas opções: cancelar ou excluir.
   function confirmDelete() {
     Alert.alert(
       "Excluir Pokémon",
@@ -136,7 +132,6 @@ export default function MemberDetailsScreen({ navigation, route }) {
         </SectionCard>
       </ScrollView>
 
-      {/* Editar e excluir ficam embaixo, perto do polegar */}
       <View style={styles.bottomBar}>
         <View style={styles.bottomButton}>
           <PrimaryButton label="Excluir" icon="trash" variant="danger" onPress={confirmDelete} />
@@ -159,7 +154,6 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
     paddingBottom: SPACING.xxl,
   },
-  // Topo com a imagem, o apelido e a espécie, com o fundo na cor do tipo
   top: {
     alignItems: "center",
     gap: 6,

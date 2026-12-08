@@ -17,8 +17,6 @@ import { COLORS, getTypeColor } from "@theme/colors";
 import { RADIUS, SPACING, TOUCH_SIZE } from "@theme/spacing";
 import { formatDecimal, formatNumber } from "@utils/format";
 
-// Ficha da Pokédex de um Pokémon: imagem (normal ou shiny), grito, tipos,
-// altura, peso, descrição e a linha de evolução
 export default function PokemonScreen({ navigation, route }) {
   const { pokemonId } = route.params;
 
@@ -26,24 +24,19 @@ export default function PokemonScreen({ navigation, route }) {
   const evolutions = getEvolutions(pokemonId);
   const mainType = pokemon.types[0];
 
-  // Mostra as imagens na versão shiny (a cor rara) quando for true
   const [shiny, setShiny] = useState(false);
 
-  // Player do grito (o som que o Pokémon faz). Quando o Pokémon muda, o player troca o som sozinho.
   const cryPlayer = useAudioPlayer(getCryUrl(pokemon.name));
 
-  // Coloca o nome do Pokémon no título da tela
   useEffect(() => {
     navigation.setOptions({ title: pokemon.name });
   }, [navigation, pokemon]);
 
-  // Toca o grito desde o começo, mesmo se tocar várias vezes seguidas
   function playCry() {
     cryPlayer.seekTo(0);
     cryPlayer.play();
   }
 
-  // Imagem normal ou shiny, conforme o botão escolhido
   function imageOf(name) {
     return shiny ? getShinyImageUrl(name) : getImageUrl(name);
   }
@@ -71,7 +64,6 @@ export default function PokemonScreen({ navigation, route }) {
           </View>
 
           <View style={styles.actions}>
-            {/* Troca a imagem entre a cor normal e a shiny */}
             <View style={styles.versions}>
               <TouchableOpacity
                 style={[styles.version, !shiny && { backgroundColor: getTypeColor(mainType) }]}
@@ -92,7 +84,6 @@ export default function PokemonScreen({ navigation, route }) {
               </TouchableOpacity>
             </View>
 
-            {/* Botão só com ícone: o accessibilityLabel diz o que ele faz para o leitor de tela */}
             <TouchableOpacity
               style={styles.cryButton}
               onPress={playCry}
@@ -115,7 +106,6 @@ export default function PokemonScreen({ navigation, route }) {
         </SectionCard>
 
         <SectionCard title="Evoluções">
-          {/* Uma linha para cada estágio. Tocando, abre a Pokédex dele. */}
           {evolutions.map((evolution) => {
             const isCurrent = evolution.id === pokemon.id;
             return (
@@ -165,7 +155,6 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
     paddingBottom: SPACING.xxl,
   },
-  // Topo com a imagem do Pokémon, com o fundo na cor do tipo dele
   top: {
     alignItems: "center",
     gap: 2,
@@ -184,7 +173,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: "900",
   },
-  // Círculo atrás da imagem, que dá um brilho na cor do tipo
   glow: {
     width: 210,
     height: 210,
@@ -201,7 +189,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: SPACING.sm,
   },
-  // Linha com os botões Normal/Shiny e o do grito
   actions: {
     flexDirection: "row",
     alignItems: "center",
@@ -217,7 +204,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.line,
   },
-  // O botão escolhido fica na cor do tipo do Pokémon
   version: {
     minHeight: TOUCH_SIZE,
     flexDirection: "row",
@@ -234,7 +220,6 @@ const styles = StyleSheet.create({
   versionTextActive: {
     color: COLORS.background,
   },
-  // Botão redondo com o alto-falante
   cryButton: {
     width: TOUCH_SIZE + 4,
     height: TOUCH_SIZE + 4,
@@ -245,7 +230,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.line,
   },
-  // Quadradinhos com altura, peso e geração
   stats: {
     flexDirection: "row",
     gap: SPACING.sm + 2,
@@ -255,7 +239,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
   },
-  // Uma linha para cada estágio da evolução. O que está aberto fica destacado na cor do tipo.
   evolution: {
     flexDirection: "row",
     alignItems: "center",
