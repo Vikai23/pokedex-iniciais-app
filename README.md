@@ -69,3 +69,21 @@ src/
 ```
 
 Aliases (`@screens`, `@components`, `@services`, `@config` e `@/`) estão definidos no `jsconfig.json`.
+
+## Declaração de uso de IA
+
+Feito por mim, sem IA (ago. a set. 2026): criei o projeto Expo, a estrutura de pastas e as rotas, as telas de entrada, login e cadastro, o modal (DetailsModal), o AlertBanner e as imagens.
+
+Planejado por mim: o tema e as funcionalidades da Pokédex (os iniciais das 5 primeiras gerações, as regiões com os mapas, os líderes de ginásio, a Elite dos 4 com os times, a versão shiny e os gritos dos Pokémon), o visual e os nomes da dublagem brasileira. Também fiz o deploy da API no Render e o login no EAS para gerar o APK.
+
+```
+ANTHROPIC. Claude (Claude Opus 5.5, pelo Claude Code). Ferramenta de inteligência artificial generativa.
+Data de uso: 23 nov. a 8 dez. 2026.
+Finalidade: implementar no código as funcionalidades que eu planejei, adaptar o login e o cadastro para a API e corrigir erros.
+Arquivos impactados: src/screens (generations, generation, pokemon, trainer-map, login, register), src/services/api.js, src/theme.js
+
+ANTHROPIC. Claude (Claude Opus 5.5, pelo Claude Code). Ferramenta de inteligência artificial generativa.
+Data de uso: 23 nov. a 8 dez. 2026.
+Finalidade: apoio na API pokedex-api, nos dados da Pokédex, na configuração do build do APK e no README.
+Arquivos impactados: repositório pokedex-api, app.json, eas.json, README.md
+```
