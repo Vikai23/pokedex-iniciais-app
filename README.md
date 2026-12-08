@@ -34,6 +34,12 @@ npx expo start
 
 Abra o **Expo Go** no celular e leia o QR Code. O celular precisa estar no **mesmo Wi-Fi** do PC.
 
+## Download do APK
+
+**[Baixar o APK](https://expo.dev/artifacts/eas/DAKIh99ORNsu1W3HWoRjJBEYumiKb3j5TPIDQ34y5b4.apk)**
+
+Abra o link no celular Android, baixe o arquivo `.apk` e abra ele. Se o Android pedir, permita que o navegador instale apps desconhecidos, e toque em **Instalar**. Na primeira vez que o app abre, a API no Render pode estar "dormindo" e demorar perto de 1 minuto para responder.
+
 ## Gerar APK (EAS)
 
 ```bash
